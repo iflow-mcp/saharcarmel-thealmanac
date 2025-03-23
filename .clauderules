@@ -1,0 +1,62 @@
+# Claude Rules for TheAlmanac Project
+
+## Project Understanding
+- TheAlmanac implements MCP (Model Context Protocol) tools for LLMs to access documentation
+- The system will crawl, store, and intelligently retrieve documentation
+- Implementation is in Python with SQLite initial storage, later vector database
+- Development follows distinct phases, each delivering standalone value
+- Both local storage and remote server options will be supported
+- Existing markdownCLICrawler code will be reused for the crawler component
+
+## Phase Approach
+- Each phase must be treated as a standalone project with clear completion criteria
+- No phase should be considered "work in progress" when moving to the next phase
+- Testing requirements must be met for a phase to be considered complete
+- Each phase should deliver actual value to users
+
+## Implementation Guidelines
+- Use Python for all components of the system
+- Adapt existing markdownCLICrawler code with minimal changes
+- Follow modular design with clear component separation
+- Prioritize testability in all architectural decisions
+- Consider crawler respectfulness (rate limiting, robots.txt) a critical requirement
+- Plan for migration from SQLite to vector database from the beginning
+
+## User Communication Preferences
+- Use "plan" command to activate Plan Mode for strategic discussions
+- Use "act" command to activate Act Mode for implementation tasks
+- Regularly update Memory Bank with new developments
+- Maintain clear phase-by-phase progress tracking
+
+## Development Workflow
+- Build and test individual components before integration
+- Document all significant design decisions and implementation details
+- Write automated tests for all functionality
+- Focus on crawler integration and storage system as the first priority
+
+## Documentation Standards
+- Keep Memory Bank files up-to-date with latest developments
+- Document code with clear comments explaining purpose and approach
+- Update phase completion status as progress is made
+- Document any challenges or decisions that affect future phases
+
+## Project Patterns
+- Server-based architecture exposing MCP tools to LLMs
+- Phased implementation with clear standalone value at each phase
+- Separation of crawler, storage, retrieval, and intelligence concerns
+- Modular components with clear interfaces for future enhancement
+- Adapter pattern for integrating existing crawler code
+
+## Technical Considerations
+- Design SQLite schema for future migration to vector database
+- Ensure crawler is respectful of web resources (already implemented in existing code)
+- Consider security in MCP tool interface design
+- Test retrieval effectiveness with real-world documentation
+- Plan for system performance with large documentation sets
+
+## Future Expansion Areas
+- Additional documentation format support
+- Enhanced intelligence capabilities beyond initial RAG implementation
+- User interface improvements beyond CLI
+- Community contribution management
+- Integration with additional LLM providers

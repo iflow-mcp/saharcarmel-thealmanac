@@ -1,0 +1,18 @@
+Skip to content
+You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+# Sign in to GitHub
+{{ message }}
+Username or email address 
+Password  Forgot password?
+## Password login alternatives
+Sign in with a passkey
+New to GitHub? Create an account
+  * Terms
+  * Privacy
+  * Docs
+  * Contact GitHub Support
+  * Manage cookies 
+  * Do not share my personal information 
+
+
+You can’t perform that action at this time. 
