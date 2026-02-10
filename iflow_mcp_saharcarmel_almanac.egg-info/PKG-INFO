@@ -1,5 +1,5 @@
 Metadata-Version: 2.4
-Name: almanac
+Name: iflow-mcp_saharcarmel-almanac
 Version: 0.1.0
 Summary: Documentation assistant leveraging Model Context Protocol
 License: MIT
@@ -72,11 +72,14 @@ almanac search "context manager" --context-lines 5
 ### Running the MCP Server
 
 ```bash
-# Start the MCP server
-almanac serve
+# Start the HTTP server (for direct API access)
+almanac serve --transport http
 
-# Start on a specific host and port
-almanac serve --host 0.0.0.0 --port 9000
+# Start the MCP server (for integration with MCP clients like Claude for Desktop)
+almanac serve --transport stdio
+
+# Start on a specific host and port (for HTTP transport)
+almanac serve --transport http --host 0.0.0.0 --port 9000
 ```
 
 ## MCP Tools
@@ -94,20 +97,59 @@ The `scripts` directory contains example scripts for testing and demonstrating T
 
 - `test_mcp_tools.py`: Directly test MCP tools
 - `test_mcp_server.py`: Test the MCP server with HTTP requests
+- `test_mcp_fastmcp.py`: Test the FastMCP implementation directly
 - `example_workflow.py`: Run a complete workflow example
 
 ### Example MCP Tool Usage
 
 ```bash
-# Test the search tool
+# Test the search tool (HTTP server)
 ./scripts/test_mcp_tools.py search "installation"
 
-# Test getting a specific document
+# Test getting a specific document (HTTP server)
 ./scripts/test_mcp_tools.py get python index.md
+
+# Test the search tool (FastMCP)
+./scripts/test_mcp_fastmcp.py search "installation"
+
+# Test listing documentation (FastMCP)
+./scripts/test_mcp_fastmcp.py list
 
 # Test the complete workflow
 ./scripts/example_workflow.py
 ```
+
+### MCP Integration with Claude for Desktop
+
+To integrate TheAlmanac with Claude for Desktop:
+
+1. Make sure Claude for Desktop is installed
+2. Edit the Claude for Desktop configuration file:
+   ```bash
+   # For macOS:
+   code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+   ```
+
+3. Add TheAlmanac as an MCP server:
+   ```json
+   {
+     "mcpServers": {
+       "the-almanac": {
+         "command": "/path/to/python",
+         "args": [
+           "-m",
+           "almanac.cli.commands",
+           "serve",
+           "--transport",
+           "stdio"
+         ]
+       }
+     }
+   }
+   ```
+
+4. Restart Claude for Desktop
+5. Look for the hammer icon to access TheAlmanac tools
 
 ## Development
 

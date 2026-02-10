@@ -1,0 +1,6 @@
+almanac
+dist
+docs
+memory-bank
+scripts
+tests

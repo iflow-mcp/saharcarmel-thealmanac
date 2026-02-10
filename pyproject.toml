@@ -3,16 +3,16 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "almanac"
+name = "iflow-mcp_saharcarmel-almanac"
 version = "0.1.0"
 description = "Documentation assistant leveraging Model Context Protocol"
 readme = "README.md"
-requires-python = ">=3.10"  # Updated to 3.10 for MCP compatibility
+requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = [
-    "click>=8.0.0", # CLI framework
-    "pyyaml>=6.0.0", # YAML parsing
-    "crawl4ai>=0.4.243", # Web crawling functionality
+    "click>=8.0.0",
+    "pyyaml>=6.0.0",
+    "crawl4ai>=0.4.243",
     "mcp[cli]>=1.5.0",
     "httpx>=0.28.1",
 ]
@@ -28,11 +28,11 @@ dev = [
 almanac = "almanac.cli.commands:cli"
 
 [tool.setuptools]
-packages = ["almanac"]
+packages = {find = {}}
 
 [tool.black]
 line-length = 88
-target-version = ["py310"]  # Updated to py310
+target-version = ["py310"]
 
 [tool.isort]
 profile = "black"
